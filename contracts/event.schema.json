@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:filling:event:v1",
+  "title": "Simulation event envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "station_id",
+    "boot_id",
+    "sequence",
+    "timestamp",
+    "sim_time_s",
+    "origin",
+    "type",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "station_id": {
+      "const": "station-01"
+    },
+    "boot_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sim_time_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "origin": {
+      "const": "simulation"
+    },
+    "type": {
+      "enum": [
+        "telemetry",
+        "result",
+        "event",
+        "status",
+        "command",
+        "acknowledgment"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

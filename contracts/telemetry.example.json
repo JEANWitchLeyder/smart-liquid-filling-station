@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "event_id": "00000000-0000-4000-8000-000000000001",
+  "station_id": "station-01",
+  "boot_id": "00000000-0000-4000-8000-000000000002",
+  "sequence": 42,
+  "timestamp": "2026-12-10T10:00:00Z",
+  "sim_time_s": 5.5,
+  "origin": "simulation",
+  "type": "telemetry",
+  "payload": {
+    "job_id": "00000000-0000-4000-8000-000000000003",
+    "fill_id": "00000000-0000-4000-8000-000000000004",
+    "state": "FILLING",
+    "measured_net_g": 43.2,
+    "target_g": 80,
+    "pump_on": true,
+    "flow_estimate_g_s": 11.8,
+    "cutoff_g": 80
+  }
+}

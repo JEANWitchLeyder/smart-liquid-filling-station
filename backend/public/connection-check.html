@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Liquid Filling Lab connection check</title>
+<h1>Liquid Filling Lab</h1><p>SIMULATION — synthetic data</p>
+<pre id="result">Connecting to the live API…</pre>
+<script>
+async function refresh() {
+  try {
+    const [station, fills] = await Promise.all(['/api/station', '/api/fills?limit=5'].map(url => fetch(url).then(r => r.json())));
+    document.querySelector('#result').textContent = JSON.stringify({station, fills}, null, 2);
+  } catch (error) {
+    document.querySelector('#result').textContent = error.message;
+  }
+}
+refresh();
+setInterval(refresh, 500);
+</script>
+</html>

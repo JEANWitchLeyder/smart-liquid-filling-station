@@ -1,0 +1,13 @@
+origin,scenario,baseline,improvement_pct
+simulation,all,timer,70.20813087268519
+simulation,all,fixed,79.24487027079752
+simulation,all,adaptive,46.298853444427195
+simulation,nominal,timer,2.5245269926853537
+simulation,nominal,fixed,90.97731360275898
+simulation,nominal,adaptive,76.89617564715667
+simulation,flow_shift,timer,97.62835254129966
+simulation,flow_shift,fixed,94.15567977809093
+simulation,flow_shift,adaptive,84.24471801091599
+simulation,delayed_noisy,timer,-526.9007670352416
+simulation,delayed_noisy,fixed,62.529822824867196
+simulation,delayed_noisy,adaptive,4.6460353416431674

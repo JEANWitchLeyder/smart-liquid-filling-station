@@ -1,0 +1,192 @@
+.comparison-fields,
+.comparison-detail,
+.comparison-facts {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.comparison-actions,
+.comparison-scene-controls,
+.comparison-camera,
+.comparison-station-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.comparison-actions {
+  margin-top: 14px;
+}
+.comparison-speed {
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+}
+.comparison-speed select {
+  width: auto;
+}
+.comparison-actions .secondary {
+  margin-left: auto;
+}
+.comparison-setup .section-heading .field {
+  max-width: min(100%, 270px);
+}
+.comparison-scene-controls {
+  justify-content: space-between;
+}
+.comparison-camera button,
+.comparison-scene-controls > button {
+  padding: 8px 13px;
+  font-size: 13px;
+}
+.stations .comparison-canvas {
+  height: clamp(350px, 43vh, 560px);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.comparison-stations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.comparison-readings {
+  padding: 16px;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  border-radius: 12px;
+  min-width: 0;
+}
+.comparison-station-title i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--text);
+}
+.comparison-station-title i.ml {
+  background: var(--red);
+}
+.comparison-scale {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 4px 0;
+}
+.comparison-scale small {
+  letter-spacing: 0;
+}
+.comparison-facts,
+.comparison-detail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 12px 0;
+}
+.paired.expanded {
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+}
+.expanded .comparison-setup,
+.expanded .stations {
+  padding: 8px 14px;
+  gap: 8px;
+}
+.expanded .comparison-setup > header,
+.expanded .comparison-setup > p.secondary,
+.expanded .comparison-fields,
+.expanded .stations > p,
+.expanded .comparison-scene-controls,
+.expanded .comparison-facts > div:nth-child(n + 3),
+.expanded .comparison-readings p {
+  display: none;
+}
+.expanded .comparison-actions {
+  margin: 0;
+}
+.expanded .comparison-canvas {
+  flex: 1;
+  min-height: 270px;
+}
+.expanded .comparison-readings {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+}
+.expanded .comparison-facts {
+  display: flex;
+  margin: 0;
+}
+@media (max-width: 1080px) {
+  .comparison-fields,
+  .comparison-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .comparison-fields,
+  .comparison-detail,
+  .comparison-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .comparison-readings {
+    padding: 10px;
+  }
+  .comparison-actions .secondary {
+    margin-left: 0;
+    width: 100%;
+  }
+  .comparison-scene-controls button,
+  .comparison-actions button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .stations .comparison-canvas {
+    height: 285px;
+  }
+  .comparison-stations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .comparison-setup .section-heading .field {
+    max-width: 100%;
+  }
+  .expanded .comparison-stations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .expanded .comparison-scale {
+    font-size: 22px;
+  }
+  .expanded .comparison-facts {
+    flex-direction: column;
+  }
+}
+@media (min-width: 961px) {
+  .simulation .page-intro {
+    margin-top: 16px;
+  }
+  .simulation .paired {
+    gap: 14px;
+  }
+  .comparison-setup.card,
+  .stations.card {
+    padding: 16px 20px;
+    gap: 12px;
+  }
+  .comparison-setup .section-heading .field {
+    flex-direction: row;
+    align-items: center;
+    max-width: 430px;
+  }
+  .comparison-setup .section-heading select {
+    max-width: 240px;
+  }
+  .comparison-setup .notice {
+    padding: 4px 10px;
+  }
+  .comparison-actions button {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+  .paired:not(.expanded) .stations .comparison-canvas {
+    height: clamp(325px, 42vh, 540px);
+  }
+}
