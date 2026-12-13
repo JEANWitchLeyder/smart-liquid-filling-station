@@ -1,0 +1,26 @@
+.replay .topbar {display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px}
+.replay a:not(.brand) {text-decoration:underline; text-underline-offset:4px}
+.replay .topbar span,.replay p {color:var(--sub)}
+.replay .page-intro {margin-top:24px}
+.replay-grid,.replay-setup,.players {display:grid; gap:16px; grid-template-columns: 1.35fr 1fr}
+.replay-grid > * {min-width:0; align-content:start}
+.replay-setup {grid-template-columns: repeat(4,1fr); align-items:end}
+.replay label {display:grid;gap:6px}
+.players {text-align:center; grid-template-columns:1fr 1fr}
+.players strong {font-size:26px; font-weight:500}
+.players div:last-child h3 {color:#ff716b}
+.replay .transport {display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.transport input {flex:1; min-width:100px;accent-color:var(--red);padding:0}
+.transport select {width:auto}
+.replay .stations .comparison-canvas {height:clamp(280px,38vh,520px)}
+.replay .comparison-chart svg {width:100%;display:block}
+.replay .comparison-chart {min-width:0}
+.replay footer {gap:12px;flex-wrap:wrap}
+@media(max-width:960px) {
+  .replay-grid {grid-template-columns:minmax(0,1fr)}
+  .replay-setup {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .replay select {min-width:0;max-width:100%}
+  .replay .stations {padding:12px}
+  .replay .topbar span {order:3; width:100%}
+  .replay .comparison-camera button {padding:7px;font-size:12px}
+}

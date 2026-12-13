@@ -9,6 +9,7 @@ artifacts/demo/
 artifacts/scratch/
 .DS_Store
 
+frontend/dist-replay/
 .env.*
 !.env.example
 *.log
@@ -17,4 +18,3 @@ artifacts/scratch/
 *.key
 artifacts/screenshots/
 artifacts/*.json
-frontend/dist-replay/
