@@ -1,4 +1,8 @@
+import {cloudRequest} from './cloud/client.js';
+
 export const origin = 'SIMULATION — synthetic data';
+// The cloud build (scripts/build-cloud.sh) answers requests with the in-browser lab instead of PHP.
+export const cloud = import.meta.env?.VITE_CLOUD === '1';
 export const modes = {timer: 'Timer', fixed: 'Fixed weight', adaptive: 'Adaptive', ml: 'Machine learning'};
 export const scenarios = {
   nominal: 'Nominal', flow_shift: 'Flow shift',
@@ -17,6 +21,11 @@ const faults = {NO_FLOW: 'No measured flow', SENSOR_TIMEOUT: 'Sensor timed out',
 export const faultLabel = (value) => faults[value] || label(value);
 
 export async function api(path, body, token) {
+  if (cloud) {
+    const {ok, body: result} = await cloudRequest(path, body);
+    if (!ok) throw Object.assign(new Error(result.error?.message || 'Request failed'), {fields: result.error?.fields});
+    return result.data;
+  }
   const response = await fetch('/api' + path, body === undefined ? undefined : {
     method: 'POST',
     headers: {'Content-Type': 'application/json', 'X-Filling-Token': token},
