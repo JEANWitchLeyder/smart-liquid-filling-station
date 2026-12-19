@@ -50,7 +50,7 @@ check(raw.suggestedFilename() === 'simulated-attempts.csv', 'frozen study raw CS
 await shot('experiments');
 
 await page.goto(base + '#models');
-await page.getByText('Linear regression').first().waitFor({timeout: 20000});
+await page.locator('dd', {hasText: 'Linear regression'}).first().waitFor({timeout: 20000});
 check(true, 'model registry lists the selected linear model');
 await shot('models');
 
@@ -61,6 +61,30 @@ await page.getByText(/Running|Trial 1/).first().waitFor({timeout: 30000});
 check(true, 'paired comparison runs');
 await page.waitForTimeout(3000);
 await shot('simulation');
+
+// AI lab: the report renders, and a partial clog in a fault demonstration raises the live anomaly alert.
+await page.goto(base + '#ai');
+await page.getByRole('heading', {name: '1 · Model leaderboard'}).waitFor({timeout: 30000});
+const boardRows = await page.locator('table[class="ai-table"]').first().locator('tbody tr').count();
+check(boardRows === 10, `AI lab leaderboard lists ten models (${boardRows})`);
+await page.getByRole('heading', {name: '6 · Reinforcement learning agent'}).waitFor();
+await shot('ai-lab');
+await page.goto(base + '#live');
+await page.getByText('Connected · Simulated').waitFor({timeout: 60000});
+await page.selectOption('#controller', 'fixed');
+await page.fill('#batch_size', '1');
+await page.selectOption('#scenario_id', 'fault_demo');
+await page.getByRole('button', {name: 'Start batch'}).and(page.locator(':enabled')).click();
+await page.getByText(/Start batch · confirmed by worker/).waitFor({timeout: 20000});
+await page.getByText('AI anomaly monitor · normal').waitFor({timeout: 30000});
+await page.waitForTimeout(800);
+await page.locator('summary', {hasText: 'Fault demonstration'}).click();
+await page.locator('select', {has: page.locator('option[value="partial_clog"]')}).selectOption('partial_clog');
+await page.getByRole('button', {name: 'Inject fault'}).click();
+await page.getByText('⚠ AI anomaly alert').waitFor({timeout: 20000});
+check(true, 'partial clog raises the live AI anomaly alert');
+await shot('anomaly-alert');
+await page.getByRole('button', {name: 'Start batch'}).and(page.locator(':enabled')).waitFor({timeout: 90000});
 
 await page.goto(base + '#overview');
 await page.waitForTimeout(3000);

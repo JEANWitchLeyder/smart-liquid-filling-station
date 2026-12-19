@@ -14,7 +14,7 @@ class ScaleActuator(Protocol):
     implementation also needs its own timing, calibration and safety handling.
     """
 
-    def step(self, pump_on: bool, flow_blocked: bool = False) -> None:
+    def step(self, pump_on: bool, flow_blocked: bool = False, flow_scale: float = 1.0) -> None:
         ...
 
     def sample(self) -> float:
@@ -36,11 +36,14 @@ class Plant:
         self.reference_empty_offset = reference_rng.gauss(0, 0.05)
         self.reference_gross_offset = reference_rng.gauss(0, 0.05)
 
-    def step(self, pump_on, flow_blocked=False):
+    def step(self, pump_on, flow_blocked=False, flow_scale=1.0):
         cfg = self.config
         self.drive.append(pump_on)
         delayed_command = self.drive.popleft()
         requested = cfg.nominal_g_s * cfg.flow_factor * (delayed_command and not flow_blocked)
+        if flow_scale != 1.0:
+            # Simulated partial blockage, used only by fault injection.
+            requested *= flow_scale
         self.flow_g_s = max(0.0, self.flow_g_s + (requested - self.flow_g_s) * cfg.dt_s / cfg.tau_s)
         self.mass_g += self.flow_g_s * cfg.dt_s
         self.gross_history.append(self.tare_g + self.mass_g)

@@ -102,6 +102,21 @@ class Station:
             self.model_cache = {model_id: model}
         return self.model_cache[model_id]
 
+    def anomaly_monitor(self):
+        """A fresh live anomaly monitor per bottle, or None when the detector artifact is absent or invalid."""
+        if not hasattr(self, "_anomaly"):
+            self._anomaly = None
+            try:
+                from . import anomaly
+                self._anomaly = anomaly.load(ROOT / "artifacts/ai/anomaly.json")
+            except (OSError, ValueError, KeyError):
+                LOG.warning("Anomaly detector unavailable; live alerts are off")
+        if self._anomaly is None:
+            return None
+        from .anomaly import Monitor
+        forest, meta = self._anomaly
+        return Monitor(forest, meta["threshold"], meta["consecutive"])
+
     def begin(self, p):
         params = p["parameters"]
         predictor = None
@@ -129,6 +144,7 @@ class Station:
         cfg = scenario_config(p["scenario_id"], self.ordinal)
         seed = derive("live", p["seed"], self.ordinal)
         self.fill = Fill(cfg, seed, p["target_g"], 1, self.controller)
+        self.fill.monitor = self.anomaly_monitor()
         self.fill_id = str(uuid5(NAMESPACE_URL, f"filling:{self.job['job_id']}:{self.ordinal}"))
         self.visual_trace = []
         self.started_at = stamp()

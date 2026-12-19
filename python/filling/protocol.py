@@ -12,7 +12,7 @@ TOPICS = {"telemetry": "telemetry", "result": "results", "event": "events",
           "status": "status", "command": "commands", "acknowledgment": "acknowledgments"}
 STATES = {"IDLE", "POSITIONING", "TARING", "FILLING", "SETTLING", "RECORDING",
           "REMOVING", "COMPLETE", "ABORTED", "FAULT", "OFFLINE"}
-FAULTS = {"no_flow", "sensor_timeout", "settle_timeout"}
+FAULTS = {"no_flow", "sensor_timeout", "settle_timeout", "partial_clog", "noise_burst"}
 ACTIONS = {"start_batch", "stop_after_current", "abort", "reset_fault", "inject_fault", "pause", "resume", "speed"}
 
 
