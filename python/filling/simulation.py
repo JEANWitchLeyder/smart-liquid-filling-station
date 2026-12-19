@@ -1,6 +1,7 @@
 """The same bottle state machine drives headless experiments and live filling."""
 from collections import deque
 from dataclasses import asdict
+from random import Random
 from statistics import mean
 
 from .config import PlantConfig, derive
@@ -28,6 +29,9 @@ class Fill:
         self.injection = None
         self.injection_until = 0
         self.result = None
+        # Optional live anomaly monitor (anomaly.Monitor). It only observes; experiments leave it unset.
+        self.monitor = None
+        self._burst = Random(derive(seed, "noise-burst"))
 
     @property
     def time(self):
@@ -71,6 +75,8 @@ class Fill:
             "stop_measured_g": self.stop_observation.measured_net_g if self.stop_observation else None,
             "adaptive_clamp_hits": getattr(self.controller, "clamp_hits", 0),
         }
+        if self.monitor is not None:
+            self.result["anomaly"] = self.monitor.summary()
         self.transition({"completed": "COMPLETE", "fault": "FAULT"}.get(outcome, "ABORTED"))
 
     def telemetry(self):
@@ -83,6 +89,9 @@ class Fill:
             "cutoff_g": self.decision.cutoff_g if self.decision else None,
             "prediction_g": self.decision.prediction_g if self.decision else None,
             "model_fallback": self.decision.fallback if self.decision else None,
+            **({"anomaly": self.monitor.telemetry()} if self.monitor is not None else {}),
+            **({"model_input": list(self.controller.last_input)}
+               if getattr(self.controller, "last_input", None) is not None else {}),
         }
 
     def visualization(self):
@@ -102,7 +111,10 @@ class Fill:
             return
         self.tick += 1
         injected = self.injection if self.time <= self.injection_until else None
-        self._io.step(self.pump_on, injected == "no_flow")
+        if injected == "partial_clog":
+            self._io.step(self.pump_on, False, flow_scale=0.45)
+        else:
+            self._io.step(self.pump_on, injected == "no_flow")
         if self.state == "POSITIONING" and self.elapsed >= 0.5:
             self.transition("TARING")
         elif self.state == "TARING" and self.tick % self.sample_ticks == 0:
@@ -126,6 +138,8 @@ class Fill:
     def _observe(self, injected):
         if self.tick % self.sample_ticks == 0:
             gross = self._io.sample()
+            if injected == "noise_burst":
+                gross += self._burst.gauss(0, 1.5)
             if injected != "sensor_timeout":
                 self.last_sample = self.tick
                 self.measured = self._scale.net(gross)
@@ -153,6 +167,8 @@ class Fill:
     def _control(self):
         elapsed = self.elapsed
         self.history.append((elapsed, self.measured))
+        if self.monitor is not None:
+            self.monitor.update(elapsed, tuple(self.history))
         if (elapsed >= 3 and len(self.history) >= 41 and
                 self.measured - self.history[-41][1] < 0.2):
             self._finish("fault", "NO_FLOW")

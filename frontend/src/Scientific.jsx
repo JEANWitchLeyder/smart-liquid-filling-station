@@ -323,7 +323,7 @@ export function Models({models, live}) {
               <select value={model.id} onChange={(e) => setSelected(e.target.value)}>
                 {models.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.id}
+                    {item.metadata?.selected_name ? `${item.metadata.selected_name} · ${item.id}` : item.id}
                   </option>
                 ))}
               </select>

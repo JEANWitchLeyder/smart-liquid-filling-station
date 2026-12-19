@@ -8,6 +8,7 @@ import Overview from './Overview.jsx';
 import Live from './Live.jsx';
 import {History} from './Records.jsx';
 import {Experiments, Models} from './Scientific.jsx';
+import {AILab} from './AILab.jsx';
 import '@fontsource-variable/inter/index.css';
 import './style.css';
 
@@ -19,6 +20,7 @@ const nav = {
   experiments: 'Experiments',
   history: 'History',
   models: 'AI Model',
+  ai: 'AI Lab',
 };
 
 function getRoute() {
@@ -126,6 +128,7 @@ function App() {
         {page === 'history' && <History selected={selected} />}
         {page === 'experiments' && <Experiments />}
         {page === 'models' && <Models models={models} live={live} />}
+        {page === 'ai' && <AILab live={live} />}
       </main>
       <footer>
         <span>Fill Lab　/　Simulated data{cloud && '　/　Station, controllers and model run in this browser'}</span>
