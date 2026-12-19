@@ -103,7 +103,7 @@ function App() {
         {Array.from({length:20}, (_,i) => <option key={i} value={i+1}>Block {1+Math.floor(i/5)} · Fill {i%5+1}</option>)}</select></label>
       <label>Compare with ML<select value={mode} onChange={e => compare(e.target.value)}>
         {['timer','fixed','adaptive'].map(m => <option value={m} key={m}>{modes[m]}</option>)}</select></label>
-      <p>80 g target · ±1 g tolerance<br/>For new batches, <a href={repo+'#installation'}>run the local lab</a>.</p>
+      <p>80 g target · ±1 g tolerance<br/>For new batches, <a href="../">open the full lab</a>.</p>
     </div>
     {error ? <p role="alert">Trace unavailable. Reload to retry.</p> : data?.key !== key ? <p>Loading recorded measurements…</p> :
       <><Playback key={key+mode} mode={mode} trial={trial} records={data.trace.records}/>

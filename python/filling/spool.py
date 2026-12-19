@@ -37,6 +37,10 @@ class Spool:
                         (command_id, canonical(event)))
         self.enqueue(event)
 
+    def acknowledgment(self, command_id):
+        row = self.db.execute("SELECT document FROM acknowledgments WHERE id=?", (command_id,)).fetchone()
+        return row[0] if row else None
+
     def remove(self, event_id):
         with self.db:
             self.db.execute("DELETE FROM queue WHERE id=?", (event_id,))

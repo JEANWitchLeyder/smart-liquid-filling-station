@@ -22,8 +22,8 @@
   "sensor_hz": 20,
   "telemetry_hz": 10,
   "adaptive_alpha": 0.5,
-  "model_id": "REPLACE_WITH_TRAINED_ARTIFACT_ID",
-  "source_revision": "REPLACE_WITH_IMPLEMENTATION_COMMIT",
+  "model_id": "set from the selected model when the plan is frozen",
+  "source_revision": "set from git when the plan is frozen",
   "seed_policy": "derive stable independent streams by scenario/block/fill/purpose; mode excluded for paired disturbances",
   "primary_metric": "reference_net_mass_MAE_g",
   "data_origin_notice": "All values are synthetic; no hardware validation"

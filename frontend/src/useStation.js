@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {api, appendPoint, connectivity} from './api.js';
+import {api, appendPoint, cloud, connectivity} from './api.js';
 
 const kinds = ['telemetry', 'status', 'result', 'command', 'fault', 'reset_required'];
 
@@ -130,7 +130,7 @@ export function useStation() {
         if (alive) setIssue(error.message);
       }
       if (!alive) return;
-      if (!window.EventSource || new URLSearchParams(window.location.search).get('transport') === 'poll') {
+      if (cloud || !window.EventSource || new URLSearchParams(window.location.search).get('transport') === 'poll') {
         startPolling();
         return;
       }

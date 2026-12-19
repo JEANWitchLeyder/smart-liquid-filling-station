@@ -1,6 +1,7 @@
 import React, {lazy, Suspense, useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {api, scenarios, time} from './api.js';
+import {api, cloud, scenarios, time} from './api.js';
+import {interceptDownloads} from './cloud/client.js';
 import {useStation} from './useStation.js';
 import {Action, Dialog, Icon} from './UI.jsx';
 import Overview from './Overview.jsx';
@@ -63,6 +64,9 @@ function AppHeader({page, live, reset}) {
             {live.connection} · {live.feed} · {time(live.station?.last_seen_at)} Asia/Taipei
           </p>
           <p>
+            {cloud
+              ? 'This edition runs the same Python station, controllers and model in your browser. MQTT and MySQL are replaced by in-memory tables; finished records stay in this browser. '
+              : ''}
             Production controls the MQTT station. The paired simulation runs independently. Overview performance uses
             the most recent stored experiment.
           </p>
@@ -124,7 +128,7 @@ function App() {
         {page === 'models' && <Models models={models} live={live} />}
       </main>
       <footer>
-        <span>Fill Lab　/　Simulated data</span>
+        <span>Fill Lab　/　Simulated data{cloud && '　/　Station, controllers and model run in this browser'}</span>
         <span>
           {live.feed} · {time(live.station?.last_seen_at)} Asia/Taipei
         </span>
@@ -132,4 +136,5 @@ function App() {
     </div>
   );
 }
+if (cloud) interceptDownloads();
 createRoot(document.getElementById('root')).render(<App />);

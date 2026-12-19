@@ -136,10 +136,9 @@ class Station:
     def handle(self, p):
         uid(p["command_id"])
         uid(p["job_id"])
-        stored = self.spool.db.execute("SELECT document FROM acknowledgments WHERE id=?",
-                                       (p["command_id"],)).fetchone()
+        stored = self.spool.acknowledgment(p["command_id"])
         if stored:
-            self.spool.enqueue(json.loads(stored[0]))
+            self.spool.enqueue(json.loads(stored))
             return
         try:
             command(p)

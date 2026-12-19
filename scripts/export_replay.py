@@ -8,6 +8,19 @@ from filling.experiments import verified_run
 from filling.ml import load_model
 from filling.simulation import Fill
 
+
+def same_trace(actual, recorded):
+    """Python 3.12 made sum() compensated, so a few filtered readings differ in the 15th digit.
+    Times, states and pump commands must match exactly; readings within 1e-9 g."""
+    if len(actual) != len(recorded):
+        return False
+    for a, b in zip(actual, recorded):
+        if a[0] != b[0] or a[2:] != b[2:] or (a[1] is None) != (b[1] is None):
+            return False
+        if a[1] is not None and abs(a[1] - b[1]) > 1e-9:
+            return False
+    return True
+
 root = Path("artifacts/evaluation")
 output = Path("frontend/dist-replay")
 output.mkdir(exist_ok=True)
@@ -32,7 +45,7 @@ for row in rows:
         if fill.result:
             break
         fill.advance()
-    assert fill.trace == traces[row["id"]]
+    assert same_trace(fill.trace, traces[row["id"]])
     for key in ("reference_net_g", "error_g", "cycle_duration_s", "stop_time_s"):
         assert fill.result[key] == float(row[key])
     index = (int(row["block"]) - 1) * 5 + ordinal
