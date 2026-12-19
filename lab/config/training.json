@@ -1,0 +1,1 @@
+{"seed":316207,"batches":120,"fills_per_batch":20,"train_batches":84,"validation_batches":18,"target_g":80,"tolerance_g":1,"dt_s":0.01,"selection_margin_g":0.05}
