@@ -24,8 +24,24 @@ with gzip.open(root / "traces.json.gz") as stream:
     stored = json.load(stream)["traces"]
 assert set(traces) == set(stored)
 # Newer telemetry can include a fifth visual-only column.
+# Python 3.12 made sum() compensated, so a few filtered readings differ in the 15th digit.
+# Times, states and pump commands must match exactly; readings within 1e-9 g.
+def same_point(a, b):
+    if list(a[:1]) + list(a[2:4]) != b[:1] + b[2:4] or (a[1] is None) != (b[1] is None):
+        return False
+    return a[1] is None or isclose(a[1], b[1], abs_tol=1e-9)
 for key, points in traces.items():
-    assert [list(p[:4]) for p in points] == [p[:4] for p in stored[key]], key
+    assert len(points) == len(stored[key]) and all(map(same_point, points, stored[key])), key
 summaries, blocks, comparisons = summaries_for(rows)
-assert summaries == plan["summaries"] and blocks == plan["blocks"] and comparisons == plan["ml_improvements"]
+def close(a, b):
+    """Exact for counts and labels; floats within 1e-9 because sums changed in Python 3.12."""
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(map(close, a, b))
+    if type(a) is float and type(b) in (float, int):
+        return isclose(a, b, rel_tol=1e-12, abs_tol=1e-9)
+    return a == b
+assert close(summaries, plan["summaries"]) and close(blocks, plan["blocks"])
+assert close(comparisons, plan["ml_improvements"])
 print("Reproduced 240 simulated attempts, all measured traces, 48 blocks and 16 summaries.")

@@ -10,6 +10,7 @@ artifacts/scratch/
 .DS_Store
 
 frontend/dist-replay/
+frontend/dist-cloud/
 .env.*
 !.env.example
 *.log
