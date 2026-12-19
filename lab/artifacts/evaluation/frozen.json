@@ -1,0 +1,914 @@
+{
+  "id": "e0480b8e-b7d1-5c34-964b-315069f06ae3",
+  "config_hash": "68067d4cd7ccd773398715ea92065e308636ffdd8f43fd83d8f7723c480fd7cb",
+  "frozen_at": "2026-12-10T14:42:10.480881Z",
+  "specification_only": false,
+  "origin": "simulation",
+  "target_g": 80,
+  "tolerance_g": 1,
+  "modes": [
+    "timer",
+    "fixed",
+    "adaptive",
+    "ml"
+  ],
+  "scenarios": [
+    "nominal",
+    "flow_shift",
+    "delayed_noisy"
+  ],
+  "blocks_per_scenario": 4,
+  "fills_per_block": 5,
+  "scheduled_attempts": 240,
+  "physics_dt_s": 0.01,
+  "sensor_hz": 20,
+  "telemetry_hz": 10,
+  "adaptive_alpha": 0.5,
+  "model_id": "ml-9b1ebeee34ed958da3489d03",
+  "source_revision": "HEAD",
+  "seed_policy": "Public replication uses the recorded trial seeds and order. The private parent seed is omitted.",
+  "primary_metric": "reference_net_mass_MAE_g",
+  "data_origin_notice": "All values are synthetic; no hardware validation",
+  "simulator_version": "1.0.0",
+  "python": "3.9.6",
+  "packages": {
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "joblib": "1.5.3",
+    "scikit-learn": "1.6.1",
+    "threadpoolctl": "3.6.0",
+    "matplotlib": "3.9.4"
+  },
+  "source_sha256": "192cd4a10be73a19b395734e3c2d98f92023d1ab659761a59989bd1b16b312b8",
+  "plant_defaults": {
+    "dt_s": 0.01,
+    "nominal_g_s": 12.0,
+    "flow_factor": 1.0,
+    "tau_s": 0.12,
+    "actuator_delay_s": 0.08,
+    "sensor_delay_s": 0.1,
+    "noise_g": 0.15,
+    "sensor_bias_g": 0.0,
+    "filter_samples": 3
+  },
+  "notice": "SIMULATION — synthetic data",
+  "model_sha256": "9b1ebeee34ed958da3489d03cfa44bfd91d7e65b77a7160a550434119914ebc8",
+  "timer_calibration": {
+    "seed": 61377,
+    "config": {
+      "dt_s": 0.01,
+      "nominal_g_s": 12.0,
+      "flow_factor": 1.0,
+      "tau_s": 0.12,
+      "actuator_delay_s": 0.08,
+      "sensor_delay_s": 0.1,
+      "noise_g": 0.15,
+      "sensor_bias_g": 0.0,
+      "filter_samples": 3
+    },
+    "commanded_s": 6.0,
+    "settled_sensor_g": [
+      71.94031450370727,
+      71.94417555003355,
+      72.00478727377316,
+      72.05828400029918,
+      71.96899689168285,
+      72.00338519617802,
+      71.85716825115752,
+      71.99917210356192,
+      72.03972044186271,
+      72.03372901883913
+    ],
+    "coefficient_g_s": 11.997495553851588
+  },
+  "execution_order_seed": 879010520281531391,
+  "trial_seeds": [
+    {
+      "scenario": "nominal",
+      "block": 1,
+      "ordinal": 1,
+      "seed": 1011904905777645883
+    },
+    {
+      "scenario": "nominal",
+      "block": 1,
+      "ordinal": 2,
+      "seed": 824899059864880372
+    },
+    {
+      "scenario": "nominal",
+      "block": 1,
+      "ordinal": 3,
+      "seed": 571296992573710372
+    },
+    {
+      "scenario": "nominal",
+      "block": 1,
+      "ordinal": 4,
+      "seed": 114246868607654310
+    },
+    {
+      "scenario": "nominal",
+      "block": 1,
+      "ordinal": 5,
+      "seed": 715313790225202343
+    },
+    {
+      "scenario": "nominal",
+      "block": 2,
+      "ordinal": 1,
+      "seed": 985709624108458222
+    },
+    {
+      "scenario": "nominal",
+      "block": 2,
+      "ordinal": 2,
+      "seed": 1112898912439436319
+    },
+    {
+      "scenario": "nominal",
+      "block": 2,
+      "ordinal": 3,
+      "seed": 368708749889250299
+    },
+    {
+      "scenario": "nominal",
+      "block": 2,
+      "ordinal": 4,
+      "seed": 248052676281172923
+    },
+    {
+      "scenario": "nominal",
+      "block": 2,
+      "ordinal": 5,
+      "seed": 662080383787175663
+    },
+    {
+      "scenario": "nominal",
+      "block": 3,
+      "ordinal": 1,
+      "seed": 346167434629286219
+    },
+    {
+      "scenario": "nominal",
+      "block": 3,
+      "ordinal": 2,
+      "seed": 966698509566084634
+    },
+    {
+      "scenario": "nominal",
+      "block": 3,
+      "ordinal": 3,
+      "seed": 256996686535605302
+    },
+    {
+      "scenario": "nominal",
+      "block": 3,
+      "ordinal": 4,
+      "seed": 772228675675142326
+    },
+    {
+      "scenario": "nominal",
+      "block": 3,
+      "ordinal": 5,
+      "seed": 638232060855058208
+    },
+    {
+      "scenario": "nominal",
+      "block": 4,
+      "ordinal": 1,
+      "seed": 94344832497432007
+    },
+    {
+      "scenario": "nominal",
+      "block": 4,
+      "ordinal": 2,
+      "seed": 875308175028768465
+    },
+    {
+      "scenario": "nominal",
+      "block": 4,
+      "ordinal": 3,
+      "seed": 1053356748696088162
+    },
+    {
+      "scenario": "nominal",
+      "block": 4,
+      "ordinal": 4,
+      "seed": 892123576032627900
+    },
+    {
+      "scenario": "nominal",
+      "block": 4,
+      "ordinal": 5,
+      "seed": 128314504207287195
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 1,
+      "ordinal": 1,
+      "seed": 320006117792203165
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 1,
+      "ordinal": 2,
+      "seed": 83923819976110832
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 1,
+      "ordinal": 3,
+      "seed": 128356894428043280
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 1,
+      "ordinal": 4,
+      "seed": 685035567652237986
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 1,
+      "ordinal": 5,
+      "seed": 588303773575381084
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 2,
+      "ordinal": 1,
+      "seed": 284314094170990299
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 2,
+      "ordinal": 2,
+      "seed": 596710828999392412
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 2,
+      "ordinal": 3,
+      "seed": 319913498815338287
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 2,
+      "ordinal": 4,
+      "seed": 513204611562710790
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 2,
+      "ordinal": 5,
+      "seed": 820344497813206618
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 3,
+      "ordinal": 1,
+      "seed": 261996473797512379
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 3,
+      "ordinal": 2,
+      "seed": 442046553538685158
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 3,
+      "ordinal": 3,
+      "seed": 1104244419051037858
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 3,
+      "ordinal": 4,
+      "seed": 219234559835282439
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 3,
+      "ordinal": 5,
+      "seed": 809122257205993946
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 4,
+      "ordinal": 1,
+      "seed": 826526798054997164
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 4,
+      "ordinal": 2,
+      "seed": 563085520327886960
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 4,
+      "ordinal": 3,
+      "seed": 1342756727943383
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 4,
+      "ordinal": 4,
+      "seed": 1133524663011099956
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 4,
+      "ordinal": 5,
+      "seed": 857830120202777085
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 1,
+      "ordinal": 1,
+      "seed": 450332637983164933
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 1,
+      "ordinal": 2,
+      "seed": 590918456132414489
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 1,
+      "ordinal": 3,
+      "seed": 243414454841644920
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 1,
+      "ordinal": 4,
+      "seed": 344999085363889536
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 1,
+      "ordinal": 5,
+      "seed": 394745936362944688
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 2,
+      "ordinal": 1,
+      "seed": 230847664941376457
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 2,
+      "ordinal": 2,
+      "seed": 581111647878135929
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 2,
+      "ordinal": 3,
+      "seed": 90209778361891579
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 2,
+      "ordinal": 4,
+      "seed": 387209235367084330
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 2,
+      "ordinal": 5,
+      "seed": 716103525271467696
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 3,
+      "ordinal": 1,
+      "seed": 557464053250394600
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 3,
+      "ordinal": 2,
+      "seed": 687496940930300076
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 3,
+      "ordinal": 3,
+      "seed": 886464517049678628
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 3,
+      "ordinal": 4,
+      "seed": 47465740616821556
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 3,
+      "ordinal": 5,
+      "seed": 827613556643297371
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 4,
+      "ordinal": 1,
+      "seed": 1151734581316205070
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 4,
+      "ordinal": 2,
+      "seed": 42532546200051512
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 4,
+      "ordinal": 3,
+      "seed": 1058929026758396601
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 4,
+      "ordinal": 4,
+      "seed": 1090558998659773038
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 4,
+      "ordinal": 5,
+      "seed": 779313390285603249
+    }
+  ],
+  "execution_order": [
+    {
+      "scenario": "delayed_noisy",
+      "block": 1,
+      "mode": "timer",
+      "order": 1
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 2,
+      "mode": "adaptive",
+      "order": 2
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 3,
+      "mode": "fixed",
+      "order": 3
+    },
+    {
+      "scenario": "nominal",
+      "block": 4,
+      "mode": "fixed",
+      "order": 4
+    },
+    {
+      "scenario": "nominal",
+      "block": 2,
+      "mode": "timer",
+      "order": 5
+    },
+    {
+      "scenario": "nominal",
+      "block": 3,
+      "mode": "ml",
+      "order": 6
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 4,
+      "mode": "adaptive",
+      "order": 7
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 4,
+      "mode": "timer",
+      "order": 8
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 1,
+      "mode": "ml",
+      "order": 9
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 1,
+      "mode": "ml",
+      "order": 10
+    },
+    {
+      "scenario": "nominal",
+      "block": 1,
+      "mode": "adaptive",
+      "order": 11
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 2,
+      "mode": "ml",
+      "order": 12
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 3,
+      "mode": "ml",
+      "order": 13
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 1,
+      "mode": "adaptive",
+      "order": 14
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 1,
+      "mode": "fixed",
+      "order": 15
+    },
+    {
+      "scenario": "nominal",
+      "block": 4,
+      "mode": "adaptive",
+      "order": 16
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 2,
+      "mode": "timer",
+      "order": 17
+    },
+    {
+      "scenario": "nominal",
+      "block": 1,
+      "mode": "ml",
+      "order": 18
+    },
+    {
+      "scenario": "nominal",
+      "block": 4,
+      "mode": "ml",
+      "order": 19
+    },
+    {
+      "scenario": "nominal",
+      "block": 2,
+      "mode": "ml",
+      "order": 20
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 1,
+      "mode": "timer",
+      "order": 21
+    },
+    {
+      "scenario": "nominal",
+      "block": 4,
+      "mode": "timer",
+      "order": 22
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 4,
+      "mode": "ml",
+      "order": 23
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 2,
+      "mode": "fixed",
+      "order": 24
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 3,
+      "mode": "fixed",
+      "order": 25
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 3,
+      "mode": "timer",
+      "order": 26
+    },
+    {
+      "scenario": "nominal",
+      "block": 2,
+      "mode": "fixed",
+      "order": 27
+    },
+    {
+      "scenario": "nominal",
+      "block": 1,
+      "mode": "fixed",
+      "order": 28
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 1,
+      "mode": "adaptive",
+      "order": 29
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 4,
+      "mode": "ml",
+      "order": 30
+    },
+    {
+      "scenario": "nominal",
+      "block": 1,
+      "mode": "timer",
+      "order": 31
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 3,
+      "mode": "adaptive",
+      "order": 32
+    },
+    {
+      "scenario": "nominal",
+      "block": 3,
+      "mode": "timer",
+      "order": 33
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 2,
+      "mode": "adaptive",
+      "order": 34
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 4,
+      "mode": "fixed",
+      "order": 35
+    },
+    {
+      "scenario": "nominal",
+      "block": 3,
+      "mode": "fixed",
+      "order": 36
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 2,
+      "mode": "timer",
+      "order": 37
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 4,
+      "mode": "fixed",
+      "order": 38
+    },
+    {
+      "scenario": "nominal",
+      "block": 3,
+      "mode": "adaptive",
+      "order": 39
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 4,
+      "mode": "adaptive",
+      "order": 40
+    },
+    {
+      "scenario": "nominal",
+      "block": 2,
+      "mode": "adaptive",
+      "order": 41
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 3,
+      "mode": "ml",
+      "order": 42
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 2,
+      "mode": "ml",
+      "order": 43
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 1,
+      "mode": "fixed",
+      "order": 44
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 2,
+      "mode": "fixed",
+      "order": 45
+    },
+    {
+      "scenario": "delayed_noisy",
+      "block": 4,
+      "mode": "timer",
+      "order": 46
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 3,
+      "mode": "adaptive",
+      "order": 47
+    },
+    {
+      "scenario": "flow_shift",
+      "block": 3,
+      "mode": "timer",
+      "order": 48
+    }
+  ],
+  "scenario_configurations": {
+    "nominal": [
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      }
+    ],
+    "flow_shift": [
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 0.8,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 0.8,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 0.8,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.08,
+        "sensor_delay_s": 0.1,
+        "noise_g": 0.15,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      }
+    ],
+    "delayed_noisy": [
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.18,
+        "sensor_delay_s": 0.18,
+        "noise_g": 0.3,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.18,
+        "sensor_delay_s": 0.18,
+        "noise_g": 0.3,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.18,
+        "sensor_delay_s": 0.18,
+        "noise_g": 0.3,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.18,
+        "sensor_delay_s": 0.18,
+        "noise_g": 0.3,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      },
+      {
+        "dt_s": 0.01,
+        "nominal_g_s": 12.0,
+        "flow_factor": 1.0,
+        "tau_s": 0.12,
+        "actuator_delay_s": 0.18,
+        "sensor_delay_s": 0.18,
+        "noise_g": 0.3,
+        "sensor_bias_g": 0.0,
+        "filter_samples": 3
+      }
+    ]
+  },
+  "error_definition": "synthetic reference net mass - target mass",
+  "percentile_method": "Linear interpolation at index (n - 1) * p",
+  "error_sd_method": "Population standard deviation of valid completed errors",
+  "notice_for_stress": "The delayed/noisy scenario is outside training delays and noise."
+}

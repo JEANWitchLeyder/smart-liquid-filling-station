@@ -1,0 +1,30 @@
+{
+  "specification_only": true,
+  "origin": "simulation",
+  "target_g": 80,
+  "tolerance_g": 1,
+  "modes": [
+    "timer",
+    "fixed",
+    "adaptive",
+    "ml"
+  ],
+  "scenarios": [
+    "nominal",
+    "flow_shift",
+    "delayed_noisy"
+  ],
+  "blocks_per_scenario": 4,
+  "fills_per_block": 5,
+  "scheduled_attempts": 240,
+  "master_seed": 907421,
+  "physics_dt_s": 0.01,
+  "sensor_hz": 20,
+  "telemetry_hz": 10,
+  "adaptive_alpha": 0.5,
+  "model_id": "set from the selected model when the plan is frozen",
+  "source_revision": "set from git when the plan is frozen",
+  "seed_policy": "derive stable independent streams by scenario/block/fill/purpose; mode excluded for paired disturbances",
+  "primary_metric": "reference_net_mass_MAE_g",
+  "data_origin_notice": "All values are synthetic; no hardware validation"
+}
