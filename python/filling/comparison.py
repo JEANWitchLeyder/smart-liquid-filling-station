@@ -4,11 +4,8 @@ import signal
 from time import monotonic, sleep
 from uuid import NAMESPACE_URL, uuid5
 
-import pymysql
-
 from .config import ROOT, canonical, derive, load_json, numeric, scenario_config
 from .controllers import controller_for
-from .db import connect
 from .ml import load_model
 from .simulation import Fill
 
@@ -293,6 +290,10 @@ class ComparisonWorker:
                 self.pair = None
 
     def run(self):
+        # MySQL is imported here so the browser edition can reuse Pair and Pacer without it.
+        import pymysql
+        from .db import connect
+
         db = None
         previous = monotonic()
         next_exchange = 0
