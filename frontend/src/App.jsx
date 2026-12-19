@@ -9,7 +9,9 @@ import Live from './Live.jsx';
 import {History} from './Records.jsx';
 import {Experiments, Models} from './Scientific.jsx';
 import {AILab} from './AILab.jsx';
-import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/ibm-plex-sans/index.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
 
 const ComparisonView = lazy(() => import('./comparison/ComparisonView.jsx'));

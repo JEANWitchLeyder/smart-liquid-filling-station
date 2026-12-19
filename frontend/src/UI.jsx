@@ -36,10 +36,27 @@ export function PageTitle({children, tools}) {
   return (
     <div className="page-intro">
       <h1>
-        LAB 01 <em>//</em> {children}
+        <span className="kicker">
+          LAB 01 <em>//</em>
+        </span>{' '}
+        {children}
       </h1>
       {tools}
     </div>
+  );
+}
+// "2 · Fixing …" renders a numbered step tag; screen readers still hear the original title.
+function Heading({title}) {
+  const step = typeof title === 'string' && title.match(/^(\d+) · (.+)$/);
+  if (!step) return title;
+  return (
+    <>
+      <span className="step" aria-hidden="true">
+        {step[1].padStart(2, '0')}
+      </span>
+      <span className="sr-only">{step[1]} · </span>
+      {step[2]}
+    </>
   );
 }
 export function Panel({title, tools, children, className = ''}) {
@@ -47,7 +64,9 @@ export function Panel({title, tools, children, className = ''}) {
     <section className={'panel ' + className}>
       {title && (
         <header className="section-heading">
-          <h2>{title}</h2>
+          <h2>
+            <Heading title={title} />
+          </h2>
           {tools}
         </header>
       )}

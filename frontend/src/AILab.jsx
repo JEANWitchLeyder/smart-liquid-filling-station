@@ -3,8 +3,8 @@ import {api, n, signed} from './api.js';
 import {PageTitle, Panel} from './UI.jsx';
 
 // Categorical slots 1 and 2 of the validated dark palette: blue = AI result, orange = earlier result.
-const BLUE = '#338ced';
-const ORANGE = '#e76624';
+const BLUE = '#5b8fe0';
+const ORANGE = '#e08a3c';
 const SCENARIOS = [
   ['nominal', 'Nominal'],
   ['flow_shift', 'Flow shift'],
@@ -118,7 +118,7 @@ function LineChart({points, xLabel, yLabel, threshold, marker, yMax, height = 19
       >
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={pad.l} x2={width - pad.r} y1={Y(t)} y2={Y(t)} stroke="#3c3c3e" />
+            <line x1={pad.l} x2={width - pad.r} y1={Y(t)} y2={Y(t)} stroke="var(--line)" />
             <text x={pad.l - 6} y={Y(t) + 4} textAnchor="end">
               {n(t, top < 3 ? 2 : 1)}
             </text>
@@ -126,7 +126,7 @@ function LineChart({points, xLabel, yLabel, threshold, marker, yMax, height = 19
         ))}
         {marker != null && (
           <g>
-            <rect x={X(marker[0])} y={pad.t} width={Math.max(0, X(marker[1]) - X(marker[0]))} height={height - pad.t - pad.b} fill="#ffffff10" />
+            <rect x={X(marker[0])} y={pad.t} width={Math.max(0, X(marker[1]) - X(marker[0]))} height={height - pad.t - pad.b} fill="#ffffff0d" />
             <text x={X(marker[0]) + 4} y={pad.t + 12}>
               {marker[2]}
             </text>
@@ -134,7 +134,7 @@ function LineChart({points, xLabel, yLabel, threshold, marker, yMax, height = 19
         )}
         {threshold != null && (
           <g>
-            <line x1={pad.l} x2={width - pad.r} y1={Y(threshold)} y2={Y(threshold)} stroke="#bcbcc2" strokeDasharray="4 4" />
+            <line x1={pad.l} x2={width - pad.r} y1={Y(threshold)} y2={Y(threshold)} stroke="var(--sub)" strokeDasharray="4 4" />
             <text x={width - pad.r} y={Y(threshold) - 5} textAnchor="end">
               Alert threshold
             </text>
@@ -151,8 +151,8 @@ function LineChart({points, xLabel, yLabel, threshold, marker, yMax, height = 19
         </text>
         {hover && (
           <g>
-            <line x1={X(hover[0])} x2={X(hover[0])} y1={pad.t} y2={height - pad.b} stroke="#bcbcc2" />
-            <circle cx={X(hover[0])} cy={Y(hover[1])} r="4" fill={BLUE} stroke="#232325" strokeWidth="2" />
+            <line x1={X(hover[0])} x2={X(hover[0])} y1={pad.t} y2={height - pad.b} stroke="var(--sub)" />
+            <circle cx={X(hover[0])} cy={Y(hover[1])} r="4" fill={BLUE} stroke="var(--card)" strokeWidth="2" />
           </g>
         )}
       </svg>
