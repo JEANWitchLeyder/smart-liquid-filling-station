@@ -1,0 +1,6 @@
+{
+  "confirmation_seed": 20261221,
+  "anomaly": {"fills_per_batch": 4, "normal_quantile": 1.0, "margin_factor": 1.05, "flow_margin": [0.9, 1.1]},
+  "rl": {"seed": 4242, "episodes": 6000, "epsilon_start": 0.9, "epsilon_end": 0.1,
+         "gap_step_g": 0.2, "gap_max_g": 6.0, "inflight_step_g": 0.5, "inflight_max_g": 6.0, "curve_every": 250}
+}

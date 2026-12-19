@@ -92,6 +92,9 @@ def run():
             # Import also registers the matching data-only model. Existing IDs are preserved.
             subprocess.run([sys.executable, "-m", "filling", "import-results",
                             "--input", "artifacts/evaluation"], check=True)
+        # AI lab models (physics-informed predictor and RL policy). Registration is idempotent.
+        for folder in sorted((ROOT / "artifacts/models").glob("ml-*")):
+            subprocess.run([sys.executable, "-m", "filling", "register-model", "--model", str(folder)], check=True)
         launch("broker", services["broker"])
         launch("gateway", [sys.executable, "-m", "filling", "gateway", "--config", "config/gateway.json"])
         launch("station", services["station"])

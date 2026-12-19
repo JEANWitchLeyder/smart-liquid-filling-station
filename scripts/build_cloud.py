@@ -20,6 +20,9 @@ def lab_files():
     names += [p.relative_to(ROOT) for p in sorted((ROOT / "config").glob("*.json"))]
     for folder in sorted((ROOT / "artifacts/models").glob("ml-*")):
         names += [folder.relative_to(ROOT) / n for n in ("metadata.json", "model.json", "MODEL_CARD.md")]
+    # AI lab report and the live anomaly detector (python -m filling ai-lab).
+    names += [Path("artifacts/ai") / n for n in ("report.json", "anomaly.json", "anomaly.meta.json")
+              if (ROOT / "artifacts/ai" / n).is_file()]
     evaluation = ROOT / "artifacts/evaluation"
     manifest = json.loads((evaluation / "manifest.json").read_text())
     names += [Path("artifacts/evaluation") / n for n in ["manifest.json", *sorted(manifest["file_sha256"])]]
@@ -40,7 +43,8 @@ def seed_state():
 
     lab = Lab()
     run_until(lab, lab.fresh)
-    model = next(iter(lab.models))
+    # The newest registered model is the production default (the physics-informed AI lab model).
+    model = max(lab.models.values(), key=lambda m: (m["created_at"], m["id"]))["id"]
     for scenario, mode in SEED_BATCHES:
         status, body = lab.request("POST", "/api/jobs", body={
             "target_g": 80, "batch_size": 5, "controller": mode, "scenario_id": scenario,

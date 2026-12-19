@@ -12,7 +12,7 @@ from statistics import mean
 from time import perf_counter
 
 from .config import ROOT, PlantConfig, canonical, derive, digest, load_json, provenance
-from .controllers import FEATURES, Fixed, features
+from .controllers import FEATURE_SETS, FEATURES, Fixed, features
 from .simulation import run_fill
 
 NOTICE = "SIMULATION — synthetic data"
@@ -220,31 +220,59 @@ def export_estimator(kind, model):
     return {"kind": "forest", "trees": trees}
 
 
+def tree_value(tree, values):
+    index = 0
+    while True:
+        left, right, feature, threshold, value = tree[index]
+        if left == -1:
+            return value
+        index = left if values[feature] <= threshold else right
+
+
 class JsonPredictor:
+    """Pure-Python inference for data-only model files, so the same file runs in CPython and Pyodide."""
+    KINDS = {"mean", "linear", "forest", "gbm", "mlp", "policy"}
+
     def __init__(self, model):
         self.model = model
+        self.feature_order = tuple(model.get("features", FEATURES))
 
     def predict(self, rows):
         from struct import pack, unpack
 
+        model = self.model
+        kind = model["kind"]
+
         def one(row):
-            if len(row) != len(FEATURES):
+            if len(row) != len(self.feature_order):
                 raise ValueError("Wrong feature count")
-            model = self.model
-            if model["kind"] == "mean":
+            if kind == "mean":
                 return model["value"]
-            if model["kind"] == "linear":
+            if kind == "linear":
                 return model["intercept"] + sum(float(x) * c for x, c in zip(row, model["coefficients"]))
-            # sklearn casts forest inputs to float32 before following tree branches.
+            if kind == "mlp":
+                layer = [(float(x) - m) / s for x, m, s in zip(row, model["mean"], model["scale"])]
+                last = len(model["layers"]) - 1
+                for depth, (weights, bias) in enumerate(model["layers"]):
+                    layer = [b + sum(v * w[j] for v, w in zip(layer, weights)) for j, b in enumerate(bias)]
+                    if depth < last:
+                        layer = [v if v > 0 else 0.0 for v in layer]
+                return layer[0]
+            if kind == "policy":
+                # Tabular Q-learning policy: the learned stop margin for the current flow and in-flight state.
+                index = []
+                for name, edges in model["bins"]:
+                    value = float(row[self.feature_order.index(name)])
+                    index.append(sum(value >= edge for edge in edges))
+                table = model["margins"]
+                for i in index:
+                    table = table[i]
+                return table
+            # sklearn casts tree inputs to float32 before following branches.
             values = [unpack("f", pack("f", x))[0] for x in row]
-            def leaf(tree):
-                index = 0
-                while True:
-                    left, right, feature, threshold, value = tree[index]
-                    if left == -1:
-                        return value
-                    index = left if values[feature] <= threshold else right
-            return mean(leaf(tree) for tree in model["trees"])
+            if kind == "gbm":
+                return model["init"] + model["learning_rate"] * sum(tree_value(tree, values) for tree in model["trees"])
+            return mean(tree_value(tree, values) for tree in model["trees"])
         return [one(row) for row in rows]
 
 
@@ -253,12 +281,13 @@ def load_model(path):
     metadata = load_json(folder / "metadata.json")
     data = (folder / "model.json").read_bytes()
     actual = sha256(data).hexdigest()
+    model = json.loads(data)
+    order = tuple(metadata.get("feature_order", ()))
     if (metadata.get("sha256") != actual or metadata.get("id") != "ml-" + actual[:24] or
             metadata.get("origin") != "simulation" or metadata.get("format_version") != 1 or
-            metadata.get("feature_order") != list(FEATURES)):
+            order not in FEATURE_SETS or tuple(model.get("features", FEATURES)) != order):
         raise ValueError("Model artifact failed identity or feature-schema checks")
-    model = json.loads(data)
-    if model["kind"] not in {"mean", "linear", "forest"}:
+    if model["kind"] not in JsonPredictor.KINDS:
         raise ValueError("Unknown model representation")
     return JsonPredictor(model), metadata
 

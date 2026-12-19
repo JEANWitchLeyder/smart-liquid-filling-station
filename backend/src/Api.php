@@ -192,7 +192,7 @@ final class Api
         if ($action === 'inject_fault') {
             $fault = $input['fault'] ?? null;
             $duration = $input['duration_s'] ?? null;
-            if (!in_array($fault, ['no_flow', 'sensor_timeout', 'settle_timeout'], true) || !self::number($duration, 1, 30)) {
+            if (!in_array($fault, ['no_flow', 'sensor_timeout', 'settle_timeout', 'partial_clog', 'noise_burst'], true) || !self::number($duration, 1, 30)) {
                 throw new ApiError(422, 'invalid_fault', 'Choose a supported fault and a duration from 1 to 30 s');
             }
             $params = ['fault' => $fault, 'duration_s' => $duration];
@@ -428,6 +428,14 @@ final class Api
                            ON s.active_job_id=y.job_id WHERE s.id=? ORDER BY y.id DESC LIMIT 1)
                        GROUP BY x.sim_time_s ORDER BY x.sim_time_s DESC LIMIT 601
                      ) latest ON latest.sample_id=t.id ORDER BY t.sim_time_s DESC", [self::STATION])->fetchAll());
+            }
+            if ($path === '/api/ai-lab') {
+                // Offline AI lab report (python -m filling ai-lab). The browser edition serves the same file.
+                $file = dirname(__DIR__, 2) . '/artifacts/ai/report.json';
+                if (!is_file($file)) {
+                    throw new ApiError(404, 'not_found', 'Run the AI lab to create its report');
+                }
+                return json_decode((string)file_get_contents($file), true, 64, JSON_THROW_ON_ERROR);
             }
             if ($path === '/api/models') {
                 return array_map(self::shape(...), $this->db->query(
