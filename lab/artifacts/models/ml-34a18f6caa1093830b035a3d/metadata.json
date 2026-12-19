@@ -1,0 +1,257 @@
+{
+  "id": "ml-34a18f6caa1093830b035a3d",
+  "notice": "SIMULATION \u2014 synthetic data",
+  "origin": "simulation",
+  "format_version": 1,
+  "sha256": "34a18f6caa1093830b035a3daa00e3384c3758011a4df24cd3620a6323574f8b",
+  "selected_name": "Linear regression \u00b7 Physics-informed 7 features",
+  "kind": "linear_v2",
+  "created_at": "2026-12-19T09:26:04Z",
+  "validation_scores": {
+    "mean_v1": {
+      "mae_g": 0.7518362677216979,
+      "bias_g": -0.3447564863860491,
+      "n": 355
+    },
+    "linear_v1": {
+      "mae_g": 0.4963206204668585,
+      "bias_g": -0.30181887491589643,
+      "n": 355
+    },
+    "forest_v1": {
+      "mae_g": 0.49680509006062595,
+      "bias_g": -0.27982824956046665,
+      "n": 355
+    },
+    "gbm_v1": {
+      "mae_g": 0.49420679378398613,
+      "bias_g": -0.2795476969433914,
+      "n": 355
+    },
+    "mlp_v1": {
+      "mae_g": 0.5092170910954877,
+      "bias_g": -0.28116874327701097,
+      "n": 355
+    },
+    "mean_v2": {
+      "mae_g": 0.7518362677216979,
+      "bias_g": -0.3447564863860491,
+      "n": 355
+    },
+    "linear_v2": {
+      "mae_g": 0.21028240280930371,
+      "bias_g": -0.03807954567547837,
+      "n": 355
+    },
+    "forest_v2": {
+      "mae_g": 0.2260624605188569,
+      "bias_g": -0.029225039745571803,
+      "n": 355
+    },
+    "gbm_v2": {
+      "mae_g": 0.21568443981842444,
+      "bias_g": -0.0260018514084759,
+      "n": 355
+    },
+    "mlp_v2": {
+      "mae_g": 0.21995392267891078,
+      "bias_g": -0.044676440915984154,
+      "n": 355
+    }
+  },
+  "test_metrics": {
+    "mae_g": 0.20041419384886883,
+    "bias_g": -0.012826703810105628,
+    "n": 357
+  },
+  "feature_order": [
+    "measured_net_g",
+    "measured_slope_g_s",
+    "trailing_std_g",
+    "elapsed_fill_s",
+    "target_g",
+    "slope_2s_g_s",
+    "inflight_g"
+  ],
+  "batch_ids": {
+    "train": [
+      "development-117",
+      "development-007",
+      "development-056",
+      "development-089",
+      "development-116",
+      "development-051",
+      "development-083",
+      "development-107",
+      "development-031",
+      "development-036",
+      "development-021",
+      "development-001",
+      "development-057",
+      "development-078",
+      "development-086",
+      "development-016",
+      "development-048",
+      "development-101",
+      "development-058",
+      "development-063",
+      "development-087",
+      "development-120",
+      "development-096",
+      "development-037",
+      "development-062",
+      "development-090",
+      "development-073",
+      "development-099",
+      "development-067",
+      "development-071",
+      "development-019",
+      "development-014",
+      "development-050",
+      "development-042",
+      "development-075",
+      "development-064",
+      "development-043",
+      "development-030",
+      "development-092",
+      "development-088",
+      "development-114",
+      "development-081",
+      "development-097",
+      "development-105",
+      "development-013",
+      "development-041",
+      "development-069",
+      "development-059",
+      "development-024",
+      "development-034",
+      "development-025",
+      "development-112",
+      "development-044",
+      "development-118",
+      "development-027",
+      "development-003",
+      "development-106",
+      "development-103",
+      "development-091",
+      "development-070",
+      "development-094",
+      "development-080",
+      "development-023",
+      "development-028",
+      "development-109",
+      "development-006",
+      "development-084",
+      "development-004",
+      "development-002",
+      "development-055",
+      "development-074",
+      "development-053",
+      "development-077",
+      "development-072",
+      "development-018",
+      "development-082",
+      "development-085",
+      "development-049",
+      "development-061",
+      "development-045",
+      "development-046",
+      "development-026",
+      "development-095",
+      "development-076"
+    ],
+    "validation": [
+      "development-054",
+      "development-035",
+      "development-066",
+      "development-115",
+      "development-110",
+      "development-060",
+      "development-108",
+      "development-009",
+      "development-100",
+      "development-068",
+      "development-032",
+      "development-012",
+      "development-039",
+      "development-029",
+      "development-079",
+      "development-010",
+      "development-052",
+      "development-093"
+    ],
+    "test": [
+      "development-065",
+      "development-047",
+      "development-008",
+      "development-017",
+      "development-015",
+      "development-011",
+      "development-033",
+      "development-098",
+      "development-113",
+      "development-022",
+      "development-020",
+      "development-119",
+      "development-005",
+      "development-102",
+      "development-104",
+      "development-040",
+      "development-038",
+      "development-111"
+    ]
+  },
+  "batch_counts": {
+    "train": 84,
+    "validation": 18,
+    "test": 18
+  },
+  "seed": 316207,
+  "dataset_config_hash": "4ca9ad5fdf699c0e150ba131a260dae62130ac9ac9679282899e9f9e722c56f7",
+  "dataset_file_sha256": {
+    "features.csv.gz": "fad40149128af53c88ab5c44b92c3b2f81f52472c522337e7a420ab1be73cf94",
+    "labels.csv.gz": "cf1cc96763b00cc7f519c753164f9dccb52812d6879b8548b5447a12002e710f",
+    "attempts.csv.gz": "1f7cb80346dd87c8d221b046bd7c83db28891634868982f8044bb57ad04c1bf4"
+  },
+  "usable_development_labels": 2382,
+  "generation": {
+    "seed": 316207,
+    "batches": 120,
+    "fills_per_batch": 20,
+    "train_batches": 84,
+    "validation_batches": 18,
+    "target_g": 80,
+    "tolerance_g": 1,
+    "dt_s": 0.01,
+    "selection_margin_g": 0.05
+  },
+  "training_ranges_and_max_uniform_jitter": {
+    "flow_factor": [
+      0.8,
+      1.2,
+      0.015
+    ],
+    "actuator_delay_s": [
+      0.04,
+      0.12,
+      0.004
+    ],
+    "sensor_delay_s": [
+      0.05,
+      0.15,
+      0.005
+    ],
+    "tau_s": [
+      0.08,
+      0.18,
+      0.005
+    ],
+    "noise_g": [
+      0.05,
+      0.25,
+      0.01
+    ]
+  },
+  "selection_rule": "Lowest validation residual MAE; simplest within 0.05 g",
+  "physics_dataset_sha256": "2135d96dcc68d1f97a8d83e8fead9f077ba3cf72925a26688790eb856ff5b51d"
+}

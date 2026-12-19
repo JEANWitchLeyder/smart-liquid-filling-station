@@ -85,6 +85,8 @@ class Gateway:
                                    "prediction_clipped", "adaptive_clamp_hits")}
         if "visual_trace" in p:
             detail["visual_trace"] = p["visual_trace"]
+        if isinstance(p.get("anomaly"), dict):
+            detail["anomaly"] = p["anomaly"]
         values = [p[c] for c in columns]
         if p["status"] == "completed":
             error = p["reference_net_g"] - job["target_g"]
