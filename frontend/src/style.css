@@ -1064,7 +1064,7 @@ code {
 }
 .ai-table tr.ai-chosen th,
 .ai-table tr.ai-chosen td {
-  background: #338ced1f;
+  background: #ffffff0f;
 }
 .ai-bars,
 .ai-waterfall,
@@ -1081,20 +1081,20 @@ code {
 }
 .ai-bar i {
   position: relative;
-  height: 10px;
-  background: #2e2e31;
-  border-radius: 4px;
+  height: 7px;
+  background: #424245;
+  border-radius: 2px;
   overflow: hidden;
 }
 .ai-bar b {
   display: block;
   height: 100%;
-  border-radius: 0 4px 4px 0;
+  border-radius: 2px;
 }
 .ai-bar.diverging b {
   position: absolute;
   top: 0;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 .ai-bar.diverging i::after {
   content: '';
@@ -1184,15 +1184,15 @@ code {
 }
 .ai-meter {
   position: relative;
-  height: 8px;
-  background: #2e2e31;
-  border-radius: 4px;
+  height: 7px;
+  background: #424245;
+  border-radius: 2px;
 }
 .ai-meter b {
   display: block;
   height: 100%;
-  border-radius: 4px;
-  background: #338ced;
+  border-radius: 2px;
+  background: #e2e2e3;
 }
 .ai-anomaly.alert .ai-meter b {
   background: var(--red);
@@ -1212,4 +1212,41 @@ code {
   .ai-bar {
     grid-template-columns: minmax(96px, 40%) 1fr 70px;
   }
+}
+
+/* One visual language on every page, taken from Overview: large display numbers,
+   tile-style table headers like the Within tolerance tiles, and pill status tags. */
+.summary strong {
+  font-size: clamp(24px, 2.2vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+thead th {
+  background: #303032;
+  border-bottom: 0;
+  padding-block: 11px;
+}
+thead th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+thead th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #3a3a3d;
+  color: var(--text);
+  font-size: 12px;
+}
+.tag.warning,
+.tag.danger {
+  background: #d72c2433;
+  color: #ff9b97;
+}
+.ai-table .tag {
+  font-size: 11px;
+  padding: 2px 8px;
 }

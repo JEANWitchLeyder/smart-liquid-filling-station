@@ -2,9 +2,9 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {api, n, signed} from './api.js';
 import {PageTitle, Panel} from './UI.jsx';
 
-// Categorical slots 1 and 2 of the validated dark palette: blue = AI result, orange = earlier result.
-const BLUE = '#338ced';
-const ORANGE = '#e76624';
+// Same two colours as the Overview chart: red = AI result (like measured mass), grey = earlier result.
+const BLUE = 'var(--red)';
+const ORANGE = '#8e8e93';
 const SCENARIOS = [
   ['nominal', 'Nominal'],
   ['flow_shift', 'Flow shift'],
@@ -54,7 +54,7 @@ function Bars({rows, max, unit = '', format = (v) => n(v, 2), highlight}) {
 }
 
 function PairedBars({groups, before, after}) {
-  // Two series per group: before (orange) and after (blue), always direct-labelled.
+  // Two series per group: before (grey) and after (red), always direct-labelled.
   return (
     <div className="ai-paired">
       <div className="ai-legend" aria-hidden="true">
@@ -288,7 +288,7 @@ function Leaderboard({report}) {
       <p className="notice info">
         Lesson: with the original five features every model, from a straight line to a neural network, ends at{' '}
         {rows.find((r) => r.key === 'linear_v1')?.[view].all.within}/60. Better features mattered more than a bigger model.
-        Orange bars use the original features; blue bars add the physics features.
+        Grey bars use the original features; red bars add the physics features.
       </p>
     </Panel>
   );
@@ -427,7 +427,7 @@ function Explainability({report, live}) {
                 <span>{n(prediction, 2)} g</span>
               </div>
             </div>
-            <small>Blue raises the stop margin (stop earlier), orange lowers it. Exact for this linear model.</small>
+            <small>Red raises the stop margin (stop earlier), grey lowers it. Exact for this linear model.</small>
           </div>
         )}
       </div>
@@ -661,7 +661,7 @@ function Waste({report}) {
         unit={' ' + report.costs.currency}
         format={(v) => Math.round(v).toLocaleString()}
       />
-      <small>Orange: conventional controllers. Blue: AI controllers. Lower is better.</small>
+      <small>Grey: conventional controllers. Red: AI controllers. Lower is better.</small>
     </Panel>
   );
 }
