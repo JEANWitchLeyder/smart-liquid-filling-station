@@ -1,0 +1,1 @@
+{"coefficients":[0.0032472418267106735,-0.18970038718164262,0.3741389629172905,-0.05396680552731,-3.885780586188048e-16,0.14878845634539728,0.8315719052172058],"features":["measured_net_g","measured_slope_g_s","trailing_std_g","elapsed_fill_s","target_g","slope_2s_g_s","inflight_g"],"intercept":0.5436565935052404,"kind":"linear"}

@@ -1,0 +1,22 @@
+{
+  "sha256": "4af3b3274f0f09778e74d79bbfe153beb9574ca8561f1a4a7351f789f6d48558",
+  "threshold": 1.0,
+  "consecutive": 2,
+  "alert_distance": 12.053,
+  "flow_range": [
+    7.918,
+    16.6486
+  ],
+  "trained_windows": 33347,
+  "trained_fills": 336,
+  "validation_fills": 72,
+  "features": [
+    "flow_g_s",
+    "flow_vs_reference",
+    "noise_0_5s_g",
+    "flow_ratio_to_2s"
+  ],
+  "method": "Minimum Covariance Determinant (robust Mahalanobis distance)",
+  "support_fraction": 0.802411011485291,
+  "threshold_rule": "Alert distance = 1.000 quantile of validation normal-fill debounced peaks x 1.05; flow range = training and validation min/max x [0.9, 1.1]"
+}

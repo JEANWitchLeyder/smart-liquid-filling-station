@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
+import {AnomalyStatus} from './AILab.jsx';
 import {api, faultLabel, label, modes, n, signed} from './api.js';
 import {PageTitle} from './UI.jsx';
 import {usePacing} from './stationActions.js';
@@ -124,6 +125,7 @@ export default function Live({live, models, scenarioOptions}) {
           <div><span>Simulated time</span><strong>{n(latest?.sim_time_s, 1)} s</strong></div>
           {currentMode === 'ml' && <div><span>Predicted residual</span><strong>{n(latest?.prediction_g)} g</strong></div>}
         </div>
+        {active && latest?.anomaly && <AnomalyStatus anomaly={latest.anomaly} />}
       </section>
       <section className="panel card controls" aria-labelledby="batch-heading">
         <header className="section-heading"><div><h2 id="batch-heading">Batch configuration</h2><p>One batch at a time · tolerance ±1 g</p></div></header>
@@ -163,6 +165,7 @@ export default function Live({live, models, scenarioOptions}) {
           <label className="field">Fault type<select value={fault} onChange={event => setFault(event.target.value)}>
             <option value="no_flow">No flow</option><option value="sensor_timeout">Sensor timeout</option>
             <option value="settle_timeout">Settle timeout</option>
+            <option value="partial_clog">Partial clog (AI detects)</option><option value="noise_burst">Scale noise burst (AI detects)</option>
           </select></label>
           <label className="field">Duration (simulated s)<input type="number" min="1" max="30" value={duration} onChange={event => setDuration(event.target.value)} /></label>
           <button disabled={!running || !faultScenario || !!pending.inject_fault || Number(duration) < 1 || Number(duration) > 30}

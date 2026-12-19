@@ -5,6 +5,10 @@ from statistics import mean, pstdev
 from typing import Optional, Tuple
 
 FEATURES = ("measured_net_g", "measured_slope_g_s", "trailing_std_g", "elapsed_fill_s", "target_g")
+# Physics-informed set: a 2 s line fit of the filtered scale estimates the flow and the mass that is
+# already delivered or still in flight (the negative intercept of the line equals flow x total dead time).
+PHYSICS_FEATURES = FEATURES + ("slope_2s_g_s", "inflight_g")
+FEATURE_SETS = {FEATURES: "v1", PHYSICS_FEATURES: "v2"}
 
 
 @dataclass(frozen=True)
@@ -42,6 +46,28 @@ def features(obs):
     values = (obs.measured_net_g, window_slope(window), pstdev(y for _, y in window),
               obs.elapsed_fill_s, obs.target_g)
     return values if all(map(math.isfinite, values)) else None
+
+
+def line_fit(points):
+    """Least-squares slope and intercept of (time, mass) points."""
+    tx, yx = zip(*points)
+    tm, ym = mean(tx), mean(yx)
+    divisor = sum((t - tm) ** 2 for t in tx)
+    slope = sum((t - tm) * (y - ym) for t, y in points) / divisor if divisor else 0.0
+    return slope, ym - slope * tm
+
+
+def physics_features(obs):
+    base = features(obs)
+    window = obs.history[-41:]
+    if base is None or len(window) < 41 or window[-1][0] - window[0][0] < 1.999:
+        return None
+    slope, intercept = line_fit(window)
+    values = base + (slope, -intercept)
+    return values if all(map(math.isfinite, values)) else None
+
+
+EXTRACTORS = {FEATURES: features, PHYSICS_FEATURES: physics_features}
 
 
 class Fixed:
@@ -82,9 +108,12 @@ class Learned(Fixed):
     def __init__(self, predictor):
         super().__init__()
         self.predictor = predictor
+        self.extract = EXTRACTORS[tuple(getattr(predictor, "feature_order", FEATURES))]
+        self.last_input = None
 
     def decide(self, obs):
-        prediction_input = features(obs) if self.predictor is not None else None
+        prediction_input = self.extract(obs) if self.predictor is not None else None
+        self.last_input = prediction_input
         reason = "missing_model" if self.predictor is None else "insufficient_or_invalid_history"
         if prediction_input is not None:
             try:

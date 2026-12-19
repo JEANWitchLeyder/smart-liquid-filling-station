@@ -145,6 +145,21 @@ The timer missed 12 shifted-flow fills and had a flow-shift MAE of 9.567 g. ML k
 
 [Raw attempts](artifacts/evaluation/attempts.csv) · [Block metrics](artifacts/evaluation/blocks.csv) · [Scale traces](artifacts/evaluation/traces.json.gz) · [Exploratory sensitivity checks](artifacts/evaluation/sensitivity.csv)
 
+## AI lab
+
+The **AI Lab** page and [docs/10_AI_LAB.md](docs/10_AI_LAB.md) add six machine-learning studies, all reproducible with `python -m filling ai-lab --config config/ai_lab.json --output artifacts/ai`. Model selection uses validation error only, and a confirmation study with 60 new seeds per controller checks every closed-loop result.
+
+![AI Lab page with the model leaderboard and headline results](docs/images/ai-lab.png)
+
+| Study | Result (simulated) |
+| --- | --- |
+| Model leaderboard | Ten models (mean, linear regression, random forest, gradient boosting, neural network) × two feature sets. With the original five features every model reaches 40/60 within ±1 g. |
+| Physics-informed model | Adds the flow and in-flight mass from a 2 s line fit of the scale. **57/60 within ±1 g** (was 40/60) and 17/20 delayed and noisy fills (was 0/20), with no delayed data in training. Confirmation seeds: 57/60. Now the default production model. |
+| Live anomaly detection | Robust covariance plus a learned flow range scores every sample. Caught 144/144 injected faults on held-out plants, partial clogs in a median 0.52 s that the existing rules never catch, with 0 false alarms on 72 normal fills. |
+| Waste and cost | Product given away per 100,000 bottles: 496 kg fixed weight, 102 kg original ML, **42 kg** physics-informed ML. The timer gives away 32 kg but rejects 20,000 underfilled bottles. |
+| Explainability | Permutation importance for every model and a live breakdown of each pump-stop prediction. |
+| Reinforcement learning | A Q-learning agent learned a stop policy by trial and error (error 1.28 g → 0.33 g). 40/60 within ±1 g: like the tree models it cannot extrapolate to the delayed scenario. |
+
 ## Dashboard screenshots
 
 Chrome captured these screens from the running local stack using [capture-study.mjs](frontend/tests/capture-study.mjs). Production and history include simulated test batches separate from the frozen experiment. Select any image to inspect the full resolution.
@@ -159,7 +174,7 @@ Chrome captured these screens from the running local stack using [capture-study.
 
 ## Browser edition
 
-The public site runs the full dashboard: Production, 3D Simulation, Experiments, History and AI Model all work, including new batches, ML inference, pause, speed, abort, fault injection and CSV exports. [browser.py](python/filling/browser.py) loads the unchanged station worker, controllers, plant, model loader and paired comparison in [Pyodide](https://pyodide.org) (Python compiled to WebAssembly) and answers the dashboard's API requests with the same shapes and validation rules as the PHP service.
+The public site runs the full dashboard: Production, 3D Simulation, Experiments, History, AI Model and AI Lab all work, including new batches, ML inference, live anomaly alerts, pause, speed, abort, fault injection and CSV exports. [browser.py](python/filling/browser.py) loads the unchanged station worker, controllers, plant, model loader and paired comparison in [Pyodide](https://pyodide.org) (Python compiled to WebAssembly) and answers the dashboard's API requests with the same shapes and validation rules as the PHP service.
 
 | | Local stack | Browser edition |
 | --- | --- | --- |
@@ -190,6 +205,7 @@ The HTTP, MySQL and MQTT listeners use loopback ports 18080, 13306 and 11883. Fo
 - **Overview** displays a live fill or a recent recording when available. Start a batch first on a new installation.
 - **Production** accepts targets of 20–200 g and batches of 1–100. Try five adaptive fills with Flow shift, then compare the third fill with the fifth. Commands display worker confirmation.
 - **History** filters local production records and exports CSV. **Experiments** presents the imported study. **AI Model** shows model metadata and recorded predictions.
+- **AI Lab** shows the leaderboard, the delayed-fill fix, explainability, anomaly detection, waste and cost, and the RL agent. In Production, start a Fault demonstration batch and inject **Partial clog** or **Scale noise burst** to see the live AI anomaly alert.
 
 From the project root after installation, run the following in another terminal.
 
@@ -220,6 +236,7 @@ The local base URL is `http://127.0.0.1:18080/api`. JSON responses contain `data
 | `GET /fills`, `/fills/export`, `/fills/{id}`, `/fills/{id}/trace`, `/fills/{id}/evaluator` | Paginated history, CSV and per-bottle evidence |
 | `GET /experiments`, `/experiments/{id}`, `/experiments/{id}/export` | Study metadata, summaries and downloads |
 | `GET /models`, `/models/{id}/predictions` | Registered predictors and residual records |
+| `GET /ai-lab` | AI lab report: leaderboard, closed-loop results, anomaly detection, costs, explanation and RL |
 | `GET` or `POST /comparisons`, `GET /comparisons/{id}` | List, create or inspect paired simulations |
 | `POST /comparisons/{id}/commands`, `GET /comparisons/commands/{id}` | Control and confirm paired playback |
 | `GET /comparisons/{id}/bottles/{bottleId}`, `/comparisons/{id}/export` | Individual traces and paired CSV |

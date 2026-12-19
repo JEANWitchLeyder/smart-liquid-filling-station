@@ -300,6 +300,8 @@ class Lab:
         row["detail"] = {k: p[k] for k in ("prediction_g", "stop_time_s", "stop_measured_g",
                                           "prediction_clipped", "adaptive_clamp_hits")}
         row["detail"]["visual_trace"] = p["visual_trace"]
+        if isinstance(p.get("anomaly"), dict):
+            row["detail"]["anomaly"] = p["anomaly"]
         row["trace"] = p["trace"]
         self.fills[p["id"]] = row
         self.emit("result", p["job_id"], {k: v for k, v in p.items()
@@ -392,6 +394,11 @@ class Lab:
                          "model_fallback": f["model_fallback"], "finished_at": f["finished_at"],
                          "prediction": f["detail"].get("prediction_g"), "stop": f["detail"].get("stop_measured_g")}
                         for f in rows[:50]]
+            if path == "/api/ai-lab":
+                report = ROOT / "artifacts/ai/report.json"
+                if not report.is_file():
+                    raise ApiError(404, "not_found", "Run the AI lab to create its report")
+                return json.loads(report.read_text())
             if path == "/api/station/trace":
                 return self.station_trace()
             if path == "/api/models":
@@ -591,7 +598,7 @@ class Lab:
             params = {"speed": speed}
         if action == "inject_fault":
             fault, duration = data.get("fault"), data.get("duration_s")
-            if fault not in ("no_flow", "sensor_timeout", "settle_timeout") or not number(duration, 1, 30):
+            if fault not in ("no_flow", "sensor_timeout", "settle_timeout", "partial_clog", "noise_burst") or not number(duration, 1, 30):
                 raise ApiError(422, "invalid_fault", "Choose a supported fault and a duration from 1 to 30 s")
             params = {"fault": fault, "duration_s": duration}
         job = self.found(self.jobs.get(job_id) if self.jobs.get(job_id, {}).get("source") == "live" else None)

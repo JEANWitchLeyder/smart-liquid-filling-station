@@ -34,7 +34,7 @@ def main():
         "simulate": ("config", "output"), "station": ("config",), "gateway": ("config",),
         "dataset": ("config", "output"), "train": ("dataset", "output"),
         "evaluate": ("manifest", "model", "output"), "import-results": ("input",),
-        "register-model": ("model",),
+        "register-model": ("model",), "ai-lab": ("config", "output"),
     }.items():
         sub = commands.add_parser(name)
         for flag in flags:
@@ -45,6 +45,9 @@ def main():
     elif args.command in ("station", "gateway"):
         from importlib import import_module
         import_module(f".{args.command}", __package__).run(load_json(args.config))
+    elif args.command == "ai-lab":
+        from . import ailab
+        ailab.run(args)
     elif args.command in ("dataset", "train"):
         from . import ml
         getattr(ml, args.command)(args)
